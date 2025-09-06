@@ -1,7 +1,8 @@
 CXX       := gcc
-CXX_FLAGS := -std=c23 -ggdb
+CXX_FLAGS := -Wall -std=c23 -ggdb
 
 BIN     := bin
+CUSTOM	:= src/custom
 SRC     := src
 INCLUDE := include
 
@@ -15,8 +16,8 @@ run: clean all
 	clear
 	./$(BIN)/$(EXECUTABLE)
 
-$(BIN)/$(EXECUTABLE): $(SRC)/*.c
-	$(CXX) $(CXX_FLAGS) -I$(INCLUDE) $^ -o $@ $(LIBRARIES)
+$(BIN)/$(EXECUTABLE): $(CUSTOM)/*.c $(SRC)/*.c
+	$(CXX) $(CXX_FLAGS) -I $(INCLUDE) $^ -o $@ $(LIBRARIES)
 
 clean:
 	-rm $(BIN)/*
